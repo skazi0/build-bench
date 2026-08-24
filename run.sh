@@ -1,6 +1,8 @@
 #!/bin/sh
+VOL=/dev/sda
 BUILDDIR=/stutter/$USER
 sudo mkdir -p $BUILDDIR
+mountpoint $BUILDDIR || sudo mkfs.ext4 $VOL && sudo mount $VOL $BUILDDIR
 sudo chown $USER $BUILDDIR
 docker build --tag gcc-bench .
 cp ./build.sh $BUILDDIR
