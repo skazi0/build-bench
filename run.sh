@@ -1,5 +1,6 @@
 #!/bin/sh
-VOL=/dev/sda
+# first device /dev/sdX without partitions /dev/sdXN
+VOL=$(ls /dev/sd* | tr -d '[0-9]' | sort | uniq -c | grep ' 1 ' | awk '{ print $2 }' | head -n1)
 BUILDDIR=/stutter/$USER
 sudo mkdir -p $BUILDDIR
 mountpoint $BUILDDIR || sudo mkfs.ext4 $VOL && sudo mount $VOL $BUILDDIR
