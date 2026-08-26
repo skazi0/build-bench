@@ -1,5 +1,5 @@
 #!/bin/sh
 set -x
 set -e
-dnf download --source gcc
-time rpmbuild --rebuild gcc*.src.rpm
+dnf download --source kernel
+time rpmbuild --rebuild kernel*.src.rpm
